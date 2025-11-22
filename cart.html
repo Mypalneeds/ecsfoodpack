@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Foodpack Solutions</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #0D47A1;
+            --primary-green: #4CAF50;
+            --kraft-brown: #C49A6C;
+            --soft-beige: #F4EDE4;
+            --sky-blue: #64B5F6;
+            --muted-gray: #757575;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+            background: #f8f9fa;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 0.75rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 30px rgba(0,0,0,0.15);
+        }
+        
+        .navbar-brand img {
+            height: 100px;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled .navbar-brand img {
+            height: 45px;
+        }
+        
+        .navbar-toggler {
+            border: 2px solid var(--primary-blue);
+            padding: 0.5rem 0.75rem;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 0.25rem rgba(13, 71, 161, 0.25);
+        }
+        
+        .navbar-toggler-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+        
+        .nav-link {
+            color: var(--primary-blue);
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-green);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary-green);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 80%;
+        }
+        
+        .btn-primary-custom {
+            background: var(--primary-green);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            background: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(13, 71, 161, 0.3);
+        }
+        
+        /* Cart Badge */
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary-green);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .cart-icon-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--sky-blue) 100%);
+            padding: 150px 0 80px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+        
+        /* Cart Section */
+        .cart-section {
+            padding: 80px 0;
+        }
+        
+        .cart-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .cart-item {
+            padding: 2rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--soft-beige), var(--kraft-brown));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .cart-item-details {
+            flex-grow: 1;
+        }
+        
+        .cart-item-category {
+            color: var(--primary-green);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+        
+        .cart-item-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        .cart-item-price {
+            color: var(--primary-green);
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .cart-item-moq {
+            color: var(--muted-gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .quantity-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quantity-btn:hover {
+            background: var(--primary-green);
+        }
+        
+        .quantity-input {
+            width: 120px;
+            text-align: center;
+            padding: 0.5rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        .cart-item-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            align-items: flex-end;
+        }
+        
+        .cart-item-subtotal {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        .btn-remove {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .btn-remove:hover {
+            background: #c82333;
+        }
+        
+        .cart-empty {
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+        
+        .cart-empty i {
+            font-size: 5rem;
+            color: var(--muted-gray);
+            opacity: 0.5;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cart-empty h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .cart-empty p {
+            color: var(--muted-gray);
+            margin-bottom: 2rem;
+        }
+        
+        /* Cart Summary */
+        .cart-summary {
+            background: var(--soft-beige);
+            border-radius: 20px;
+            padding: 2rem;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .cart-summary h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .summary-row:last-of-type {
+            border-bottom: 2px solid var(--primary-blue);
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .summary-row.total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            border-bottom: none;
+            padding-top: 1.5rem;
+            margin-bottom: 0;
+        }
+        
+        .summary-note {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--muted-gray);
+        }
+        
+        .summary-note i {
+            color: var(--primary-blue);
+        }
+        
+        .btn-checkout {
+            width: 100%;
+            background: var(--primary-green);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+        
+        .btn-checkout:hover {
+            background: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(13, 71, 161, 0.3);
+        }
+        
+        .btn-continue {
+            width: 100%;
+            background: white;
+            color: var(--primary-blue);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 2px solid var(--primary-blue);
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+        
+        .btn-continue:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--primary-blue);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer h5 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer ul li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer ul li a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer ul li a:hover {
+            color: var(--primary-green);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-green);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        /* ========== MOBILE RESPONSIVE STYLES ========== */
+        
+        /* Tablets and below */
+        @media (max-width: 991px) {
+            .navbar-brand img {
+                height: 70px;
+            }
+            
+            .navbar.scrolled .navbar-brand img {
+                height: 40px;
+            }
+            
+            .nav-link {
+                margin: 0.5rem 0;
+            }
+            
+            .nav-link::after {
+                display: none;
+            }
+            
+            .navbar-nav .nav-item {
+                text-align: center;
+            }
+            
+            .cart-summary {
+                position: static;
+                margin-top: 2rem;
+            }
+        }
+        
+        /* Mobile devices */
+        @media (max-width: 768px) {
+            /* Navigation */
+            .navbar {
+                padding: 0.5rem 0;
+            }
+            
+            .navbar-brand img {
+                height: 60px;
+            }
+            
+            .navbar.scrolled .navbar-brand img {
+                height: 50px;
+            }
+            
+            .navbar-toggler {
+                padding: 0.4rem 0.6rem;
+            }
+            
+            .navbar-collapse {
+                background: rgba(255, 255, 255, 0.98);
+                padding: 1rem;
+                margin-top: 1rem;
+                border-radius: 15px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            }
+            
+            /* Page Header */
+            .page-header {
+                padding: 120px 0 60px;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+                line-height: 1.3;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            /* Cart Section */
+            .cart-section {
+                padding: 60px 0;
+            }
+            
+            .cart-item {
+                padding: 1.5rem 1rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .cart-item-image {
+                width: 100%;
+                height: 150px;
+            }
+            
+            .cart-item-title {
+                font-size: 1.25rem;
+            }
+            
+            .cart-item-price {
+                font-size: 1.25rem;
+            }
+            
+            .quantity-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .quantity-input {
+                flex-grow: 1;
+            }
+            
+            .cart-item-actions {
+                width: 100%;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .btn-remove {
+                width: auto;
+            }
+            
+            .cart-summary {
+                padding: 1.5rem;
+            }
+            
+            .summary-row {
+                font-size: 0.95rem;
+            }
+            
+            .summary-row.total {
+                font-size: 1.25rem;
+            }
+            
+            /* Footer */
+            .footer {
+                padding: 40px 0 20px;
+            }
+            
+            .footer h5 {
+                margin-top: 1.5rem;
+                margin-bottom: 1rem;
+                font-size: 1.1rem;
+            }
+            
+            .footer ul li {
+                margin-bottom: 0.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .footer .col-lg-4:first-child h5 {
+                margin-top: 0;
+            }
+            
+            .copyright {
+                font-size: 0.85rem;
+                padding-top: 1.5rem;
+                margin-top: 2rem;
+            }
+        }
+        
+        /* Extra small mobile devices */
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+            
+            .cart-item-image {
+                height: 120px;
+                font-size: 2rem;
+            }
+            
+            .cart-item-title {
+                font-size: 1.1rem;
+            }
+            
+            .quantity-btn {
+                width: 35px;
+                height: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/brands/Logo - Colour.png" alt="Foodpack Solutions">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="blog.html">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="nav-link cart-icon-wrapper" href="cart.html">
+                            <i class="fas fa-shopping-cart" style="font-size: 1.25rem;"></i>
+                            <span class="cart-badge" id="cartBadge">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a href="login.html">
+                        <button class="btn btn-primary-custom" href ="login.html">My Account</button>
+                    </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 data-aos="fade-up"><i class="fas fa-shopping-cart me-3"></i>Shopping Cart</h1>
+            <p data-aos="fade-up" data-aos-delay="100">Review your items and proceed to checkout</p>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="cart-container" id="cartItemsContainer">
+                        <!-- Cart items will be dynamically loaded here -->
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="cart-summary" id="cartSummary">
+                        <!-- Summary will be dynamically loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5>About Foodpack Solutions</h5>
+                    <p>Leading manufacturer of sustainable paper packaging in Lagos, Nigeria. We provide eco-friendly, high-quality packaging solutions for businesses across Africa.</p>
+                    <div class="social-links mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5>Products</h5>
+                    <ul>
+                        <li><a href="products.html">Coffee Cups</a></li>
+                        <li><a href="products.html">Ice Cream Cups</a></li>
+                        <li><a href="products.html">Burger Boxes</a></li>
+                        <li><a href="products.html">Meal Boxes</a></li>
+                        <li><a href="products.html">Paper Bags</a></li>
+                        <li><a href="products.html">Lids & Accessories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h5>Contact Info</h5>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Lagos, Nigeria</li>
+                        <li><i class="fas fa-phone me-2"></i> +234 XXX XXX XXXX</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@ecs-foodpack.com.ng</li>
+                        <li><i class="fas fa-globe me-2"></i> www.ecs-foodpack.com.ng</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Foodpack Solutions. All Rights Reserved. | Designed with sustainability in mind</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Cart Management
+        class ShoppingCart {
+            constructor() {
+                this.cart = this.loadCart();
+                this.updateCartBadge();
+                this.renderCart();
+            }
+            
+            loadCart() {
+                const cartData = localStorage.getItem('foodpackCart');
+                return cartData ? JSON.parse(cartData) : [];
+            }
+            
+            saveCart() {
+                localStorage.setItem('foodpackCart', JSON.stringify(this.cart));
+                this.updateCartBadge();
+                this.renderCart();
+            }
+            
+            updateQuantity(itemId, newQuantity) {
+                const item = this.cart.find(item => item.id === itemId);
+                if (item) {
+                    // Parse MOQ
+                    const moqMatch = item.moq.match(/\d+[,\d]*/);
+                    const moqNumber = moqMatch ? parseInt(moqMatch[0].replace(/,/g, '')) : 10000;
+                    
+                    // Ensure quantity is at least MOQ
+                    item.quantity = Math.max(moqNumber, parseInt(newQuantity));
+                    this.saveCart();
+                }
+            }
+            
+            removeItem(itemId) {
+                this.cart = this.cart.filter(item => item.id !== itemId);
+                this.saveCart();
+            }
+            
+            getTotalPrice() {
+                return this.cart.reduce((total, item) => {
+                    const price = parseFloat(item.price.replace('₦', '').replace(',', ''));
+                    return total + (price * item.quantity);
+                }, 0);
+            }
+            
+            clearCart() {
+                this.cart = [];
+                this.saveCart();
+            }
+            
+            updateCartBadge() {
+                const badge = document.getElementById('cartBadge');
+                if (badge) {
+                    const count = this.cart.length;
+                    badge.textContent = count;
+                    badge.style.display = count > 0 ? 'flex' : 'none';
+                }
+            }
+            
+            renderCart() {
+                const container = document.getElementById('cartItemsContainer');
+                const summary = document.getElementById('cartSummary');
+                
+                if (!container || !summary) return;
+                
+                if (this.cart.length === 0) {
+                    container.innerHTML = `
+                        <div class="cart-empty">
+                            <i class="fas fa-shopping-cart"></i>
+                            <h3>Your cart is empty</h3>
+                            <p>Looks like you haven't added any items to your cart yet.</p>
+                            <a href="products.html" class="btn btn-primary-custom btn-lg">
+                                <i class="fas fa-shopping-bag me-2"></i>Start Shopping
+                            </a>
+                        </div>
+                    `;
+                    summary.innerHTML = '';
+                    return;
+                }
+                
+                // Render cart items
+                let cartHTML = '';
+                this.cart.forEach(item => {
+                    const price = parseFloat(item.price.replace('₦', '').replace(',', ''));
+                    const subtotal = price * item.quantity;
+                    
+                    cartHTML += `
+                        <div class="cart-item">
+                            <div class="cart-item-image">
+                                <i class="${item.icon}"></i>
+                            </div>
+                            <div class="cart-item-details">
+                                <div class="cart-item-category">${item.category}</div>
+                                <div class="cart-item-title">${item.name}</div>
+                                <div class="cart-item-price">${item.price} <span style="font-size: 0.9rem; font-weight: normal;">per unit</span></div>
+                                <div class="cart-item-moq"><i class="fas fa-box me-1"></i>${item.moq}</div>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn" onclick="cart.decreaseQuantity(${item.id})">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <input type="number" class="quantity-input" value="${item.quantity.toLocaleString()}" 
+                                           onchange="cart.updateQuantity(${item.id}, this.value.replace(/,/g, ''))" 
+                                           min="${item.moq.match(/\d+[,\d]*/)[0].replace(/,/g, '')}">
+                                    <button class="quantity-btn" onclick="cart.increaseQuantity(${item.id})">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="cart-item-actions">
+                                <div class="cart-item-subtotal">
+                                    ₦${subtotal.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                                </div>
+                                <button class="btn-remove" onclick="cart.removeItem(${item.id})">
+                                    <i class="fas fa-trash me-2"></i>Remove
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                container.innerHTML = cartHTML;
+                
+                // Render summary
+                const total = this.getTotalPrice();
+                summary.innerHTML = `
+                    <h3><i class="fas fa-receipt me-2"></i>Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Items in Cart:</span>
+                        <span><strong>${this.cart.length} products</strong></span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Estimated Total:</span>
+                        <span>₦${total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                    </div>
+                    <div class="summary-note">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Final pricing will be calculated based on customization options and delivery location during checkout.
+                    </div>
+                    <button class="btn-checkout" onclick="window.location.href='checkout.html'">
+                        <i class="fas fa-lock me-2"></i>Proceed to Checkout
+                    </button>
+                    <a href="products.html" class="btn-continue">
+                        <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+                    </a>
+                    <div class="text-center mt-3">
+                        <button class="btn btn-link text-danger" onclick="cart.clearCartWithConfirm()">
+                            <i class="fas fa-trash me-2"></i>Clear Cart
+                        </button>
+                    </div>
+                `;
+            }
+            
+            increaseQuantity(itemId) {
+                const item = this.cart.find(item => item.id === itemId);
+                if (item) {
+                    const moqMatch = item.moq.match(/\d+[,\d]*/);
+                    const moqNumber = moqMatch ? parseInt(moqMatch[0].replace(/,/g, '')) : 10000;
+                    item.quantity += moqNumber;
+                    this.saveCart();
+                }
+            }
+            
+            decreaseQuantity(itemId) {
+                const item = this.cart.find(item => item.id === itemId);
+                if (item) {
+                    const moqMatch = item.moq.match(/\d+[,\d]*/);
+                    const moqNumber = moqMatch ? parseInt(moqMatch[0].replace(/,/g, '')) : 10000;
+                    item.quantity = Math.max(moqNumber, item.quantity - moqNumber);
+                    this.saveCart();
+                }
+            }
+            
+            clearCartWithConfirm() {
+                if (confirm('Are you sure you want to clear your entire cart?')) {
+                    this.clearCart();
+                }
+            }
+        }
+        
+        // Initialize cart
+        const cart = new ShoppingCart();
+    </script>
+</body>
+</html>

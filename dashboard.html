@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Foodpack Solutions</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #0D47A1;
+            --primary-green: #4CAF50;
+            --muted-gray: #757575;
+            --sidebar-width: 240px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fafafa;
+            color: #1a1a1a;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: var(--sidebar-width);
+            background: white;
+            border-right: 1px solid #e0e0e0;
+            overflow-y: auto;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-logo {
+            padding: 1.5rem 1.25rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .sidebar-logo img {
+            max-width: 100px;
+        }
+        
+        .sidebar-nav {
+            padding: 1rem 0;
+        }
+        
+        .nav-item {
+            padding: 0.75rem 1.25rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin: 0.25rem 0.75rem;
+            border-radius: 6px;
+        }
+        
+        .nav-item:hover {
+            background: #f5f5f5;
+            color: var(--primary-blue);
+        }
+        
+        .nav-item.active {
+            background: #e3f2fd;
+            color: var(--primary-blue);
+            font-weight: 500;
+        }
+        
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 1rem;
+        }
+        
+        .sidebar-user {
+            padding: 1rem 1.25rem;
+            border-top: 1px solid #e0e0e0;
+            margin-top: auto;
+        }
+        
+        .sidebar-user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .sidebar-user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #e3f2fd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+        
+        .sidebar-user-details {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .sidebar-user-name {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #1a1a1a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .sidebar-user-email {
+            font-size: 0.75rem;
+            color: #999;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+        }
+        
+        /* Top Bar */
+        .top-bar {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .top-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .top-bar-left h1 {
+            font-size: 1.25rem;
+            color: #1a1a1a;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .mobile-menu-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: #666;
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+        
+        .btn-logout {
+            background: transparent;
+            color: #666;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+        
+        .btn-logout:hover {
+            background: #f5f5f5;
+            color: #dc3545;
+            border-color: #dc3545;
+        }
+        
+        /* Dashboard Content */
+        .dashboard-content {
+            padding: 1.5rem;
+        }
+        
+        /* Stats Cards */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1.25rem;
+        }
+        
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+        
+        .stat-title {
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .stat-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        
+        .stat-icon.blue {
+            background: #e3f2fd;
+            color: var(--primary-blue);
+        }
+        
+        .stat-icon.green {
+            background: #e8f5e9;
+            color: var(--primary-green);
+        }
+        
+        .stat-icon.orange {
+            background: #fff3e0;
+            color: #ff9800;
+        }
+        
+        .stat-icon.red {
+            background: #ffebee;
+            color: #f44336;
+        }
+        
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        /* Orders Table */
+        .orders-section {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-header h2 {
+            color: #1a1a1a;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-tab {
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+            background: white;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        
+        .filter-tab.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+        
+        .orders-table {
+            width: 100%;
+            overflow-x: auto;
+        }
+        
+        .orders-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .orders-table th {
+            background: #fafafa;
+            color: #666;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-weight: 500;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #e0e0e0;
+            white-space: nowrap;
+        }
+        
+        .orders-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #f5f5f5;
+            font-size: 0.9rem;
+        }
+        
+        .orders-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .orders-table tr:hover {
+            background: #fafafa;
+        }
+        
+        .status-badge {
+            padding: 0.3rem 0.7rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-badge.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-badge.processing {
+            background: #cce5ff;
+            color: #004085;
+        }
+        
+        .status-badge.completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-badge.cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .btn-view {
+            padding: 0.4rem 0.85rem;
+            background: transparent;
+            color: var(--primary-blue);
+            border: 1px solid var(--primary-blue);
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            font-size: 0.85rem;
+        }
+        
+        .btn-view:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #999;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            opacity: 0.3;
+            margin-bottom: 1rem;
+        }
+        
+        .empty-state p {
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+                box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .top-bar {
+                padding: 1rem;
+            }
+            
+            .top-bar-left h1 {
+                font-size: 1.1rem;
+            }
+            
+            .dashboard-content {
+                padding: 1rem;
+            }
+            
+            .orders-section {
+                padding: 1rem;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .filter-tabs {
+                width: 100%;
+            }
+            
+            .filter-tab {
+                flex: 1;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .orders-table {
+                font-size: 0.8rem;
+            }
+            
+            .orders-table th,
+            .orders-table td {
+                padding: 0.75rem 0.5rem;
+            }
+            
+            .stat-card {
+                padding: 1rem;
+            }
+            
+            .stat-value {
+                font-size: 1.5rem;
+            }
+            
+            .btn-logout {
+                padding: 0.4rem 0.75rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <img src="images/brands/Logo - Colour.png" alt="Foodpack Solutions">
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboard">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-section="orders">
+                <i class="fas fa-box"></i>
+                <span>Orders</span>
+            </a>
+            <a href="#" class="nav-item" data-section="invoices">
+                <i class="fas fa-file-invoice"></i>
+                <span>Invoices</span>
+            </a>
+            <a href="#" class="nav-item" data-section="profile">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="products.html" class="nav-item">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Shop</span>
+            </a>
+            <a href="contact.html" class="nav-item">
+                <i class="fas fa-headset"></i>
+                <span>Support</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-user">
+            <div class="sidebar-user-info">
+                <div class="sidebar-user-avatar" id="userAvatar">U</div>
+                <div class="sidebar-user-details">
+                    <div class="sidebar-user-name" id="userName">Loading...</div>
+                    <div class="sidebar-user-email" id="userEmail">loading@example.com</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="top-bar-left">
+                <button class="mobile-menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="top-bar-right">
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt me-1"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content" id="dashboardContent">
+            <!-- Content loads here -->
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        class Dashboard {
+            constructor() {
+                this.session = null;
+                this.user = null;
+                this.orders = [];
+                this.currentSection = 'dashboard';
+                this.init();
+            }
+            
+            init() {
+                if (!this.checkAuth()) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+                this.loadUserData();
+                this.loadOrders();
+                this.setupNavigation();
+                this.renderSection('dashboard');
+            }
+            
+            checkAuth() {
+                const sessionData = localStorage.getItem('foodpackSession');
+                if (!sessionData) return false;
+                this.session = JSON.parse(sessionData);
+                return true;
+            }
+            
+            loadUserData() {
+                const users = JSON.parse(localStorage.getItem('foodpackUsers') || '[]');
+                this.user = users.find(u => u.id === this.session.userId);
+                
+                if (this.user) {
+                    document.getElementById('userName').textContent = this.user.fullName;
+                    document.getElementById('userEmail').textContent = this.user.email;
+                    document.getElementById('userAvatar').textContent = this.user.fullName.charAt(0).toUpperCase();
+                }
+            }
+            
+            loadOrders() {
+                const allOrders = JSON.parse(localStorage.getItem('foodpackOrders') || '[]');
+                this.orders = allOrders.filter(order => order.customer.email === this.user.email);
+            }
+            
+            setupNavigation() {
+                const navItems = document.querySelectorAll('.nav-item[data-section]');
+                navItems.forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const section = item.getAttribute('data-section');
+                        this.renderSection(section);
+                        
+                        navItems.forEach(nav => nav.classList.remove('active'));
+                        item.classList.add('active');
+                        
+                        if (window.innerWidth <= 992) {
+                            document.getElementById('sidebar').classList.remove('active');
+                        }
+                    });
+                });
+            }
+            
+            renderSection(section) {
+                this.currentSection = section;
+                const content = document.getElementById('dashboardContent');
+                const pageTitle = document.getElementById('pageTitle');
+                
+                switch(section) {
+                    case 'dashboard':
+                        pageTitle.textContent = 'Dashboard';
+                        content.innerHTML = this.renderDashboard();
+                        break;
+                    case 'orders':
+                        pageTitle.textContent = 'Orders';
+                        content.innerHTML = this.renderOrders();
+                        this.setupOrderFilters();
+                        break;
+                    case 'invoices':
+                        pageTitle.textContent = 'Invoices';
+                        content.innerHTML = this.renderInvoices();
+                        break;
+                    case 'profile':
+                        pageTitle.textContent = 'Profile';
+                        content.innerHTML = this.renderProfile();
+                        break;
+                }
+            }
+            
+            renderDashboard() {
+                const totalOrders = this.orders.length;
+                const pendingOrders = this.orders.filter(o => o.status === 'pending' || !o.status).length;
+                const completedOrders = this.orders.filter(o => o.status === 'completed').length;
+                const totalSpent = this.orders.reduce((sum, order) => sum + order.total, 0);
+                
+                return `
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Total Orders</span>
+                                <div class="stat-icon blue">
+                                    <i class="fas fa-box"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value">${totalOrders}</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Pending</span>
+                                <div class="stat-icon orange">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value">${pendingOrders}</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Completed</span>
+                                <div class="stat-icon green">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value">${completedOrders}</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Total Spent</span>
+                                <div class="stat-icon red">
+                                    <i class="fas fa-money-bill"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value">₦${(totalSpent/1000).toFixed(0)}k</div>
+                        </div>
+                    </div>
+                    
+                    <div class="orders-section">
+                        <div class="section-header">
+                            <h2>Recent Orders</h2>
+                            <button class="btn-view" onclick="dashboard.renderSection('orders')">
+                                View all
+                            </button>
+                        </div>
+                        ${this.orders.length > 0 ? this.renderOrdersTable(this.orders.slice(0, 5)) : '<div class="empty-state"><i class="fas fa-box"></i><p>No orders yet</p></div>'}
+                    </div>
+                `;
+            }
+            
+            renderOrders() {
+                return `
+                    <div class="orders-section">
+                        <div class="section-header">
+                            <h2>All Orders</h2>
+                            <div class="filter-tabs">
+                                <button class="filter-tab active" data-filter="all">All</button>
+                                <button class="filter-tab" data-filter="pending">Pending</button>
+                                <button class="filter-tab" data-filter="processing">Processing</button>
+                                <button class="filter-tab" data-filter="completed">Completed</button>
+                            </div>
+                        </div>
+                        <div id="ordersTableContainer">
+                            ${this.orders.length > 0 ? this.renderOrdersTable(this.orders) : '<div class="empty-state"><i class="fas fa-box"></i><p>No orders found</p></div>'}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            renderOrdersTable(orders) {
+                return `
+                    <div class="orders-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Invoice</th>
+                                    <th>Date</th>
+                                    <th>Items</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${orders.map(order => `
+                                    <tr>
+                                        <td><strong>${order.invoiceNumber}</strong></td>
+                                        <td>${new Date(order.orderDate).toLocaleDateString('en-GB')}</td>
+                                        <td>${order.items.length} items</td>
+                                        <td><strong>₦${order.total.toLocaleString()}</strong></td>
+                                        <td><span class="status-badge ${order.status || 'pending'}">${(order.status || 'pending')}</span></td>
+                                        <td>
+                                            <button class="btn-view" onclick="dashboard.viewInvoice('${order.invoiceNumber}')">
+                                                View
+                                            </button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+            
+            renderInvoices() {
+                return `
+                    <div class="orders-section">
+                        <div class="section-header">
+                            <h2>All Invoices</h2>
+                        </div>
+                        ${this.orders.length > 0 ? this.renderOrdersTable(this.orders) : '<div class="empty-state"><i class="fas fa-file-invoice"></i><p>No invoices available</p></div>'}
+                    </div>
+                `;
+            }
+            
+            renderProfile() {
+                return `
+                    <div class="orders-section">
+                        <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 1.5rem;">Profile Information</h2>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" style="font-size: 0.85rem; font-weight: 500; color: #666;">Full Name</label>
+                                <input type="text" class="form-control" value="${this.user.fullName}" readonly style="border: 1px solid #e0e0e0; border-radius: 6px; padding: 0.7rem; font-size: 0.9rem;">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" style="font-size: 0.85rem; font-weight: 500; color: #666;">Company</label>
+                                <input type="text" class="form-control" value="${this.user.companyName}" readonly style="border: 1px solid #e0e0e0; border-radius: 6px; padding: 0.7rem; font-size: 0.9rem;">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" style="font-size: 0.85rem; font-weight: 500; color: #666;">Email</label>
+                                <input type="email" class="form-control" value="${this.user.email}" readonly style="border: 1px solid #e0e0e0; border-radius: 6px; padding: 0.7rem; font-size: 0.9rem;">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" style="font-size: 0.85rem; font-weight: 500; color: #666;">Phone</label>
+                                <input type="tel" class="form-control" value="${this.user.phone}" readonly style="border: 1px solid #e0e0e0; border-radius: 6px; padding: 0.7rem; font-size: 0.9rem;">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" style="font-size: 0.85rem; font-weight: 500; color: #666;">Address</label>
+                                <input type="text" class="form-control" value="${this.user.address}" readonly style="border: 1px solid #e0e0e0; border-radius: 6px; padding: 0.7rem; font-size: 0.9rem;">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" style="font-size: 0.85rem; font-weight: 500; color: #666;">City</label>
+                                <input type="text" class="form-control" value="${this.user.city}" readonly style="border: 1px solid #e0e0e0; border-radius: 6px; padding: 0.7rem; font-size: 0.9rem;">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" style="font-size: 0.85rem; font-weight: 500; color: #666;">State</label>
+                                <input type="text" class="form-control" value="${this.user.state}" readonly style="border: 1px solid #e0e0e0; border-radius: 6px; padding: 0.7rem; font-size: 0.9rem;">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            setupOrderFilters() {
+                const filterTabs = document.querySelectorAll('.filter-tab');
+                filterTabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        filterTabs.forEach(t => t.classList.remove('active'));
+                        tab.classList.add('active');
+                        
+                        const filter = tab.getAttribute('data-filter');
+                        let filteredOrders = this.orders;
+                        
+                        if (filter !== 'all') {
+                            filteredOrders = this.orders.filter(o => (o.status || 'pending') === filter);
+                        }
+                        
+                        document.getElementById('ordersTableContainer').innerHTML = 
+                            filteredOrders.length > 0 ? 
+                            this.renderOrdersTable(filteredOrders) : 
+                            '<div class="empty-state"><i class="fas fa-box"></i><p>No orders found</p></div>';
+                    });
+                });
+            }
+            
+            viewInvoice(invoiceNumber) {
+                localStorage.setItem('viewInvoice', invoiceNumber);
+                window.location.href = 'invoice.html';
+            }
+        }
+        
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+        
+        function logout() {
+            if (confirm('Logout?')) {
+                localStorage.removeItem('foodpackSession');
+                window.location.href = 'login.html';
+            }
+        }
+        
+        const dashboard = new Dashboard();
+        
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            
+            if (window.innerWidth <= 992 && 
+                !sidebar.contains(event.target) && 
+                !toggle.contains(event.target) && 
+                sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

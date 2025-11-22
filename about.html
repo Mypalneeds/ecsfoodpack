@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Foodpack Solutions</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #0D47A1;
+            --primary-green: #4CAF50;
+            --kraft-brown: #C49A6C;
+            --soft-beige: #F4EDE4;
+            --sky-blue: #64B5F6;
+            --muted-gray: #757575;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 0.75rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 30px rgba(0,0,0,0.15);
+        }
+        
+        .navbar-brand img {
+            height: 100px;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled .navbar-brand img {
+            height: 45px;
+        }
+        
+        .navbar-toggler {
+            border: 2px solid var(--primary-blue);
+            padding: 0.5rem 0.75rem;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 0.25rem rgba(13, 71, 161, 0.25);
+        }
+        
+        .navbar-toggler-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+        
+        .nav-link {
+            color: var(--primary-blue);
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-green);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary-green);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 80%;
+        }
+        
+        .btn-primary-custom {
+            background: var(--primary-green);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            background: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(13, 71, 161, 0.3);
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--sky-blue) 100%);
+            padding: 150px 0 100px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><path d="M0,300 Q300,200 600,300 T1200,300 L1200,600 L0,600 Z" fill="rgba(76,175,80,0.1)"/></svg>');
+            background-size: cover;
+            background-position: bottom;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .page-header p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Section Styling */
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--muted-gray);
+        }
+        
+        /* Story Section */
+        .story-section {
+            background: white;
+        }
+        
+        .story-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--muted-gray);
+        }
+        
+        .story-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .story-image {
+            background: linear-gradient(135deg, var(--soft-beige), var(--kraft-brown));
+            border-radius: 20px;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            color: white;
+        }
+        
+        /* Mission Vision Section */
+        .mission-vision-section {
+            background: var(--soft-beige);
+        }
+        
+        .mission-vision-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .mission-vision-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .mission-vision-card .icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--sky-blue));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        
+        .mission-vision-card h3 {
+            color: var(--primary-blue);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .mission-vision-card p {
+            color: var(--muted-gray);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        /* Values Section */
+        .values-section {
+            background: white;
+        }
+        
+        .value-card {
+            background: var(--soft-beige);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .value-card:hover {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+        
+        .value-card .icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .value-card h4 {
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .value-card p {
+            color: var(--muted-gray);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        /* Team Section */
+        .team-section {
+            background: var(--soft-beige);
+        }
+        
+        .team-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .team-image {
+            height: 300px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--sky-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+        }
+        
+        .team-content {
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .team-content h4 {
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .team-content .position {
+            color: var(--primary-green);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        .team-content p {
+            color: var(--muted-gray);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        /* Certifications Section */
+        .certifications-section {
+            background: white;
+        }
+        
+        .certification-card {
+            background: var(--soft-beige);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .certification-card:hover {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+        
+        .certification-badge {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--sky-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .certification-card h4 {
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .certification-card p {
+            color: var(--muted-gray);
+            line-height: 1.6;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary-blue), var(--sky-blue));
+            padding: 80px 0;
+            color: white;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        
+        .counter {
+            display: inline-block;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            text-align: center;
+            color: white;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .btn-white-custom {
+            background: white;
+            color: var(--primary-blue);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-white-custom:hover {
+            background: var(--soft-beige);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--primary-blue);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer h5 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer ul li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer ul li a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer ul li a:hover {
+            color: var(--primary-green);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-green);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        /* ========== MOBILE RESPONSIVE STYLES ========== */
+        
+        /* Tablets and below */
+        @media (max-width: 991px) {
+            .navbar-brand img {
+                height: 70px;
+            }
+            
+            .navbar.scrolled .navbar-brand img {
+                height: 40px;
+            }
+            
+            .nav-link {
+                margin: 0.5rem 0;
+            }
+            
+            .nav-link::after {
+                display: none;
+            }
+            
+            .navbar-nav .nav-item {
+                text-align: center;
+            }
+            
+            .navbar-nav .nav-item.ms-lg-3 {
+                margin: 1rem 0 0 0 !important;
+            }
+            
+            .page-header h1 {
+                font-size: 2.75rem;
+            }
+            
+            .page-header p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.25rem;
+            }
+            
+            .cta-section h2 {
+                font-size: 2.25rem;
+            }
+            
+            .story-image {
+                height: 400px;
+                font-size: 6rem;
+            }
+            
+            .mission-vision-card,
+            .value-card,
+            .team-card,
+            .certification-card {
+                margin-bottom: 1.5rem;
+            }
+        }
+        
+        /* Mobile devices */
+        @media (max-width: 768px) {
+            /* Navigation */
+            .navbar {
+                padding: 0.5rem 0;
+            }
+            
+            .navbar-brand img {
+                height: 60px;
+            }
+            
+            .navbar.scrolled .navbar-brand img {
+                height: 50px;
+            }
+            
+            .navbar-toggler {
+                padding: 0.4rem 0.6rem;
+            }
+            
+            .navbar-collapse {
+                background: rgba(255, 255, 255, 0.98);
+                padding: 1rem;
+                margin-top: 1rem;
+                border-radius: 15px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            }
+            
+            /* Page Header */
+            .page-header {
+                padding: 120px 0 60px;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+                line-height: 1.3;
+                margin-bottom: 1rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            /* Sections */
+            .section {
+                padding: 60px 0;
+            }
+            
+            .stats-section,
+            .cta-section {
+                padding: 50px 0;
+            }
+            
+            .section-title {
+                margin-bottom: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.75rem;
+                line-height: 1.3;
+            }
+            
+            .section-title p {
+                font-size: 1rem;
+            }
+            
+            /* Story Section */
+            .story-content {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+            
+            .story-content p {
+                margin-bottom: 1rem;
+            }
+            
+            .story-image {
+                height: 300px;
+                font-size: 4rem;
+                margin-top: 2rem;
+            }
+            
+            /* Mission Vision Cards */
+            .mission-vision-card {
+                padding: 2rem 1.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .mission-vision-card .icon {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .mission-vision-card h3 {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .mission-vision-card p {
+                font-size: 1rem;
+            }
+            
+            /* Value Cards */
+            .value-card {
+                padding: 1.75rem 1.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .value-card .icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.75rem;
+                margin-bottom: 1rem;
+            }
+            
+            .value-card h4 {
+                font-size: 1.2rem;
+            }
+            
+            .value-card p {
+                font-size: 0.9rem;
+            }
+            
+            /* Team Cards */
+            .team-card {
+                margin-bottom: 1rem;
+            }
+            
+            .team-image {
+                height: 250px;
+                font-size: 4rem;
+            }
+            
+            .team-content {
+                padding: 1.5rem;
+            }
+            
+            .team-content h4 {
+                font-size: 1.3rem;
+            }
+            
+            .team-content p {
+                font-size: 0.9rem;
+            }
+            
+            /* Certification Cards */
+            .certification-card {
+                padding: 2rem 1.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .certification-badge {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .certification-card h4 {
+                font-size: 1.3rem;
+            }
+            
+            .certification-card p {
+                font-size: 0.9rem;
+            }
+            
+            /* Stats Section */
+            .stat-item {
+                margin-bottom: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+                margin-bottom: 0.25rem;
+            }
+            
+            .stat-label {
+                font-size: 1rem;
+            }
+            
+            /* CTA Section */
+            .cta-section h2 {
+                font-size: 1.75rem;
+                line-height: 1.3;
+            }
+            
+            .cta-section p {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .cta-section .btn {
+                display: block;
+                width: 100%;
+                margin: 0.5rem 0 !important;
+            }
+            
+            /* Footer */
+            .footer {
+                padding: 40px 0 20px;
+            }
+            
+            .footer h5 {
+                margin-top: 1.5rem;
+                margin-bottom: 1rem;
+                font-size: 1.1rem;
+            }
+            
+            .footer ul li {
+                margin-bottom: 0.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .footer .col-lg-4:first-child h5 {
+                margin-top: 0;
+            }
+            
+            .social-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+            }
+            
+            .copyright {
+                font-size: 0.85rem;
+                padding-top: 1.5rem;
+                margin-top: 2rem;
+            }
+            
+            /* Buttons */
+            .btn-primary-custom,
+            .btn-white-custom {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.95rem;
+            }
+        }
+        
+        /* Extra small mobile devices */
+        @media (max-width: 576px) {
+            .page-header {
+                padding: 100px 0 50px;
+            }
+            
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+            
+            .cta-section h2 {
+                font-size: 1.5rem;
+            }
+            
+            .story-image {
+                height: 250px;
+                font-size: 3rem;
+            }
+            
+            .team-image {
+                height: 200px;
+                font-size: 3rem;
+            }
+            
+            .mission-vision-card,
+            .value-card,
+            .certification-card {
+                padding: 1.5rem 1.25rem;
+            }
+            
+            .mission-vision-card h3 {
+                font-size: 1.3rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .stat-label {
+                font-size: 0.9rem;
+            }
+            
+            .certification-badge {
+                width: 90px;
+                height: 90px;
+                font-size: 2rem;
+            }
+        }
+        
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .mission-vision-card:hover,
+            .value-card:hover,
+            .team-card:hover,
+            .certification-card:hover {
+                transform: none;
+            }
+            
+            .btn-primary-custom:hover,
+            .btn-white-custom:hover {
+                transform: none;
+            }
+            
+            .nav-link:hover::after {
+                width: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/brands/Logo - Colour.png" alt="Foodpack Solutions">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="blog">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+
+                    <li class="nav-item ms-lg-3">
+                        <button class="btn btn-primary-custom">My Account</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 data-aos="fade-up">About Foodpack Solutions</h1>
+            <p data-aos="fade-up" data-aos-delay="100">Leading the way in sustainable packaging across Africa</p>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story-section section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="section-title text-start">
+                        <h2>Our Story</h2>
+                        <p>Building a sustainable future, one package at a time</p>
+                    </div>
+                    <div class="story-content">
+                        <p>Founded in Lagos, Nigeria, Foodpack Solutions emerged from a simple yet powerful vision: to provide African businesses with world-class, sustainable packaging solutions that don't compromise on quality or environmental responsibility.</p>
+                        
+                        <p>What started as a small operation has grown into one of West Africa's leading manufacturers of eco-friendly paper packaging. Our journey has been driven by our commitment to innovation, quality, and sustainability.</p>
+                        
+                        <p>Today, we serve over 500 businesses across Nigeria, from small startups to established enterprises, helping them enhance their brand presence while reducing their environmental footprint. Our FSSC 22000 certification by Bureau Veritas stands as a testament to our unwavering commitment to food safety and quality excellence.</p>
+                        
+                        <p>As we look to the future, we remain dedicated to our founding principles: providing premium packaging solutions that are good for business and good for the planet.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="story-image">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="mission-vision-section section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="mission-vision-card">
+                        <div class="icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Our Mission</h3>
+                        <p>To revolutionize the packaging industry in Africa by providing innovative, sustainable, and high-quality paper packaging solutions that empower businesses to grow while protecting our environment for future generations.</p>
+                        <p>We are committed to excellence in manufacturing, customer service, and environmental stewardship, ensuring that every product we create meets the highest standards of quality and sustainability.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="mission-vision-card">
+                        <div class="icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Our Vision</h3>
+                        <p>To become Africa's most trusted name in sustainable packaging, setting the standard for environmental responsibility and product excellence across the continent.</p>
+                        <p>We envision a future where businesses thrive without compromising the health of our planet, where every package tells a story of sustainability, quality, and innovation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Our Core Values</h2>
+                <p>The principles that guide everything we do</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="value-card">
+                        <div class="icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4>Sustainability</h4>
+                        <p>We are committed to environmental responsibility in every aspect of our business, from sourcing materials to production processes.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="value-card">
+                        <div class="icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h4>Quality</h4>
+                        <p>Excellence is non-negotiable. We maintain the highest standards in manufacturing and quality control to deliver superior products.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="value-card">
+                        <div class="icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4>Innovation</h4>
+                        <p>We continuously invest in research and development to create cutting-edge packaging solutions that meet evolving market needs.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="value-card">
+                        <div class="icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h4>Integrity</h4>
+                        <p>We build lasting relationships through honesty, transparency, and reliability in all our business dealings.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="certifications-section section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Certifications & Standards</h2>
+                <p>Committed to excellence and safety</p>
+            </div>
+            
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="certification-card">
+                        <div class="certification-badge">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h4>FSSC 22000 Certified</h4>
+                        <p>Certified by Bureau Veritas (Version 6), demonstrating our commitment to food safety management systems and quality assurance.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="certification-card">
+                        <div class="certification-badge">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h4>ISO Compliant</h4>
+                        <p>Our manufacturing processes meet international standards for quality management and environmental responsibility.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="certification-card">
+                        <div class="certification-badge">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <h4>Eco-Certified</h4>
+                        <p>All our products are made from sustainable, biodegradable materials that meet environmental protection standards.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-item">
+                        <div class="stat-number">
+                            <span class="counter" data-target="500">0</span>+
+                        </div>
+                        <div class="stat-label">Happy Clients</div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-item">
+                        <div class="stat-number">
+                            <span class="counter" data-target="50">0</span>M+
+                        </div>
+                        <div class="stat-label">Products Delivered</div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-item">
+                        <div class="stat-number">
+                            <span class="counter" data-target="36">0</span>
+                        </div>
+                        <div class="stat-label">States Covered</div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-item">
+                        <div class="stat-number">
+                            <span class="counter" data-target="100">0</span>%
+                        </div>
+                        <div class="stat-label">Eco-Friendly</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Meet Our Leadership Team</h2>
+                <p>Experienced professionals driving our success</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="team-card">
+                        <div class="team-image">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="team-content">
+                            <h4>Leadership Team</h4>
+                            <p class="position">Executive Management</p>
+                            <p>Our experienced leadership team brings decades of expertise in manufacturing, sustainability, and business development.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="team-card">
+                        <div class="team-image">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="team-content">
+                            <h4>Production Team</h4>
+                            <p class="position">Manufacturing Excellence</p>
+                            <p>Skilled professionals ensuring quality control and efficient production processes that meet international standards.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="team-card">
+                        <div class="team-image">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="team-content">
+                            <h4>Customer Success</h4>
+                            <p class="position">Client Relations</p>
+                            <p>Dedicated team members focused on understanding and exceeding customer expectations at every touchpoint.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container" data-aos="zoom-in">
+            <h2>Ready to Partner With Us?</h2>
+            <p>Join hundreds of businesses that trust Foodpack Solutions for their packaging needs</p>
+            <a href="contact.html" class="btn btn-white-custom me-3">Contact Us Today</a>
+            <a href="products.html" class="btn btn-primary-custom">View Our Products</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5>About Foodpack Solutions</h5>
+                    <p>Leading manufacturer of sustainable paper packaging in Lagos, Nigeria. We provide eco-friendly, high-quality packaging solutions for businesses across Africa.</p>
+                    <div class="social-links mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5>Products</h5>
+                    <ul>
+                        <li><a href="products.html">Coffee Cups</a></li>
+                        <li><a href="products.html">Ice Cream Cups</a></li>
+                        <li><a href="products.html">Burger Boxes</a></li>
+                        <li><a href="products.html">Meal Boxes</a></li>
+                        <li><a href="products.html">Paper Bags</a></li>
+                        <li><a href="products.html">Lids & Accessories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h5>Contact Info</h5>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Lagos, Nigeria</li>
+                        <li><i class="fas fa-phone me-2"></i> +234 XXX XXX XXXX</li>
+                        <li><i class="fas fa-envelope me-2"></i> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="365f58505976505959524657555d45595a43425f5958451855595b">[email&#160;protected]</a></li>
+                        <li><i class="fas fa-globe me-2"></i> www.ecs-foodpack.com.ng</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Foodpack Solutions. All Rights Reserved. | Designed with sustainability in mind</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Counter animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+        
+        const runCounter = (counter) => {
+            const target = +counter.getAttribute('data-target');
+            const count = +counter.innerText;
+            const increment = target / speed;
+            
+            if (count < target) {
+                counter.innerText = Math.ceil(count + increment);
+                setTimeout(() => runCounter(counter), 1);
+            } else {
+                counter.innerText = target.toLocaleString();
+            }
+        };
+        
+        // Intersection Observer for counters
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    runCounter(counter);
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        counters.forEach(counter => {
+            counterObserver.observe(counter);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Foodpack Solutions</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #0D47A1;
+            --primary-green: #4CAF50;
+            --muted-gray: #757575;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fafafa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+        
+        .register-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+            padding: 2.5rem 2rem;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .logo-container {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .logo {
+            max-width: 100px;
+            margin-bottom: 1rem;
+        }
+        
+        .register-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+        
+        .register-subtitle {
+            font-size: 0.9rem;
+            color: var(--muted-gray);
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 0.4rem;
+            font-size: 0.85rem;
+        }
+        
+        .form-control, .form-select {
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 0.65rem 0.85rem;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.1);
+        }
+        
+        .password-toggle {
+            position: relative;
+        }
+        
+        .password-toggle .toggle-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--muted-gray);
+            font-size: 0.85rem;
+        }
+        
+        .password-strength {
+            height: 3px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            margin-top: 0.4rem;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            width: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .password-strength-bar.weak {
+            width: 33%;
+            background: #f44336;
+        }
+        
+        .password-strength-bar.medium {
+            width: 66%;
+            background: #ff9800;
+        }
+        
+        .password-strength-bar.strong {
+            width: 100%;
+            background: #4caf50;
+        }
+        
+        .btn-register {
+            width: 100%;
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 6px;
+            border: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 1rem;
+        }
+        
+        .btn-register:hover {
+            background: #0a3a85;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .login-link a {
+            color: var(--primary-blue);
+            font-weight: 500;
+            text-decoration: none;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .alert {
+            border-radius: 6px;
+            font-size: 0.85rem;
+            padding: 0.65rem 0.85rem;
+            margin-bottom: 1rem;
+            border: none;
+        }
+        
+        .form-check {
+            margin-top: 1rem;
+        }
+        
+        .form-check-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .form-check-label a {
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+        
+        .form-check-label a:hover {
+            text-decoration: underline;
+        }
+        
+        .back-home {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            color: #666;
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s ease;
+        }
+        
+        .back-home:hover {
+            color: var(--primary-blue);
+        }
+        
+        .register-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .register-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .register-container::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 10px;
+        }
+        
+        .register-container::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .register-container {
+                padding: 2rem 1.5rem;
+                max-height: none;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .register-container {
+                padding: 1.75rem 1.25rem;
+            }
+            
+            .logo {
+                max-width: 80px;
+            }
+            
+            .register-title {
+                font-size: 1.35rem;
+            }
+            
+            .register-subtitle {
+                font-size: 0.85rem;
+            }
+            
+            .back-home {
+                top: 1rem;
+                left: 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-home">
+        <i class="fas fa-arrow-left"></i> Back
+    </a>
+    
+    <div class="register-container">
+        <div class="logo-container">
+            <img src="images/brands/Logo - Colour.png" alt="Foodpack Solutions" class="logo">
+            <h1 class="register-title">Create account</h1>
+            <p class="register-subtitle">Join Foodpack Solutions today</p>
+        </div>
+        
+        <div id="alertContainer"></div>
+        
+        <form id="registerForm">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="fullName" class="form-label">Full Name</label>
+                    <input type="text" class="form-control" id="fullName" placeholder="John Doe" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="companyName" class="form-label">Company Name</label>
+                    <input type="text" class="form-control" id="companyName" placeholder="Your Company" required>
+                </div>
+                
+                <div class="col-md-6">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="name@company.com" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="phone" class="form-label">Phone</label>
+                    <input type="tel" class="form-control" id="phone" placeholder="+234 800 000 0000" required>
+                </div>
+                
+                <div class="col-12">
+                    <label for="address" class="form-label">Address</label>
+                    <input type="text" class="form-control" id="address" placeholder="Street address" required>
+                </div>
+                
+                <div class="col-md-6">
+                    <label for="city" class="form-label">City</label>
+                    <input type="text" class="form-control" id="city" placeholder="Lagos" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="state" class="form-label">State</label>
+                    <select class="form-select" id="state" required>
+                        <option value="">Select</option>
+                        <option value="Lagos">Lagos</option>
+                        <option value="Abuja">Abuja</option>
+                        <option value="Oyo">Oyo</option>
+                        <option value="Rivers">Rivers</option>
+                        <option value="Kano">Kano</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="col-md-6">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="password-toggle">
+                        <input type="password" class="form-control" id="password" placeholder="••••••••" required>
+                        <i class="fas fa-eye toggle-icon" id="togglePassword"></i>
+                    </div>
+                    <div class="password-strength">
+                        <div class="password-strength-bar" id="strengthBar"></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                    <div class="password-toggle">
+                        <input type="password" class="form-control" id="confirmPassword" placeholder="••••••••" required>
+                        <i class="fas fa-eye toggle-icon" id="toggleConfirmPassword"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="terms" required>
+                <label class="form-check-label" for="terms">
+                    I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>
+                </label>
+            </div>
+            
+            <button type="submit" class="btn-register">Create account</button>
+        </form>
+        
+        <div class="login-link">
+            Already have an account? <a href="login.html">Sign in</a>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Password toggle
+        const togglePassword = document.getElementById('togglePassword');
+        const password = document.getElementById('password');
+        const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+        const confirmPassword = document.getElementById('confirmPassword');
+        
+        togglePassword.addEventListener('click', function() {
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+        
+        toggleConfirmPassword.addEventListener('click', function() {
+            const type = confirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPassword.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+        
+        // Password strength
+        password.addEventListener('input', function() {
+            const strengthBar = document.getElementById('strengthBar');
+            const value = this.value;
+            let strength = 0;
+            
+            if (value.length >= 8) strength++;
+            if (value.match(/[a-z]/) && value.match(/[A-Z]/)) strength++;
+            if (value.match(/[0-9]/)) strength++;
+            if (value.match(/[^a-zA-Z0-9]/)) strength++;
+            
+            strengthBar.className = 'password-strength-bar';
+            if (strength >= 3) {
+                strengthBar.classList.add('strong');
+            } else if (strength >= 2) {
+                strengthBar.classList.add('medium');
+            } else if (value.length > 0) {
+                strengthBar.classList.add('weak');
+            }
+        });
+        
+        // Register form handler
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const companyName = document.getElementById('companyName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const city = document.getElementById('city').value;
+            const state = document.getElementById('state').value;
+            const passwordValue = password.value;
+            const confirmPasswordValue = confirmPassword.value;
+            
+            if (passwordValue !== confirmPasswordValue) {
+                showAlert('Passwords do not match', 'danger');
+                return;
+            }
+            
+            if (passwordValue.length < 8) {
+                showAlert('Password must be at least 8 characters', 'danger');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('foodpackUsers') || '[]');
+            if (users.find(u => u.email === email)) {
+                showAlert('Email already registered', 'danger');
+                return;
+            }
+            
+            const newUser = {
+                id: Date.now(),
+                fullName,
+                companyName,
+                email,
+                phone,
+                address,
+                city,
+                state,
+                password: passwordValue,
+                createdAt: new Date().toISOString(),
+                orders: []
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('foodpackUsers', JSON.stringify(users));
+            
+            showAlert('Account created successfully!', 'success');
+            
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1500);
+        });
+        
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            alertContainer.innerHTML = `
+                <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+        }
+        
+        window.addEventListener('load', function() {
+            const session = localStorage.getItem('foodpackSession');
+            if (session) {
+                window.location.href = 'dashboard.html';
+            }
+        });
+    </script>
+</body>
+</html>
